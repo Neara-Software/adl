@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Stack
-        uses: haskell/actions/setup@v2
+        uses: haskell-actions/setup@v2.12.1
         with:
-          ghc-version: '8.8.4' # Exact version of ghc to use
+          ghc-version: '9.8.4' # Exact version of ghc to use, should match the stackage resolver ghc version
           # cabal-version: 'latest'. Omitted, but defaults to 'latest'
           enable-stack: true
           stack-version: 'latest'
@@ -28,4 +28,4 @@ jobs:
           key: stack-${{ runner.os }}-${{ runner.arch }}
 
       - name: Build and run tests
-        run: "cd haskell; stack build --fast adl-compiler; stack test --fast --no-terminal adl-compiler"
+        run: "stack --version; cd haskell; stack build --fast adl-compiler; stack test --fast --no-terminal adl-compiler"
